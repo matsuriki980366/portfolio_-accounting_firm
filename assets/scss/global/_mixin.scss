@@ -12,7 +12,7 @@ $breakpoints: (
   xl: "(width >= 1199px)",
 );
 
-@mixin media($breakpoint: l) {
+@mixin media($breakpoint: m) {
   @media #{map.get($breakpoints, $breakpoint)} {
     @content;
   }
