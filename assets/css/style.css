@@ -382,6 +382,42 @@ body {
 }
 
 /* --------------------------------------
+  pagination-button
+-------------------------------------- */
+.c-pagination {
+  display: grid;
+  place-items: center;
+  width: 41rem;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  font-size: 15rem;
+  font-family: var(--font-family-en);
+  font-weight: var(--font-weight-extra-light);
+  letter-spacing: -0.05em;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+.c-pagination.is-active {
+  opacity: 1;
+  color: var(--color-white);
+  background-color: var(--color-text);
+  pointer-events: none;
+}
+@media (width >= 767px) {
+  .c-pagination {
+    width: 50rem;
+    font-size: 18rem;
+  }
+}
+@media (width >= 767px) and (any-hover: hover) {
+  .c-pagination:hover {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------
   header
 -------------------------------------- */
 /* --------------------------------------
