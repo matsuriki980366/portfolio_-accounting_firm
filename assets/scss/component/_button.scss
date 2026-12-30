@@ -1,0 +1,60 @@
+@use "../global/" as g;
+
+/* --------------------------------------
+  button
+-------------------------------------- */
+.c-button {
+  font-size: 16rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 15rem;
+
+  &__border-wrapper,
+  &__text-wrapper {
+    display: flex;
+    overflow: hidden;
+  }
+
+  &__border-wrapper {
+    flex-direction: row-reverse;
+  }
+
+  &__text-wrapper {
+    flex-direction: column;
+    height: 1lh;
+  }
+
+  &__border,
+  &__text {
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  &__border {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-primary);
+
+    &:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+  }
+
+  @include g.media() {
+    display: inline-grid;
+    grid-template-columns: 163rem auto;
+
+    @media (any-hover: hover) {
+      &:hover {
+        .c-button__border {
+          transform: translateX(100%);
+        }
+
+        .c-button__text {
+          transform: translateY(-100%);
+        }
+      }
+    }
+  }
+}

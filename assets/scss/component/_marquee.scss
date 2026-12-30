@@ -1,0 +1,60 @@
+@use "../global/" as g;
+
+/* --------------------------------------
+  marquee
+-------------------------------------- */
+
+.c-marquee {
+  position: relative;
+  color: currentColor;
+
+  // 上下の装飾線
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    position: absolute;
+    left: 0;
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  &__text-wrapper {
+    font-size: 125rem;
+    font-family: var(--font-family-en);
+    font-weight: var(--font-weight-extra-light);
+    letter-spacing: -0.02em;
+    display: flex;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  &__text {
+    line-height: 0.6;
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      translate: 0;
+    }
+    100% {
+      translate: -100%;
+    }
+  }
+
+  @include g.media() {
+    &__text-wrapper {
+      font-size: 250rem;
+    }
+  }
+}

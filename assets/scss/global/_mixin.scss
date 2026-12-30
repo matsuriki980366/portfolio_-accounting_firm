@@ -19,10 +19,11 @@ $breakpoints: (
 }
 
 // mask-img
-@mixin mask-img {
+@mixin mask-img($img) {
   mask-position: center;
   mask-repeat: no-repeat;
   mask-size: contain;
+  mask-image: url($img);
 }
 
 // background-img
