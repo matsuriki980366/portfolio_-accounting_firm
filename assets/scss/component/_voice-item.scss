@@ -1,0 +1,90 @@
+@use "../global/" as g;
+
+/* --------------------------------------
+  voice-item
+-------------------------------------- */
+.section-voice {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.c-voice-item {
+  width: 330rem;
+  color: currentColor;
+  display: block;
+  padding: 30rem;
+  border-right: 1px solid
+    color-mix(in srgb, var(--color-white) 30%, transparent);
+
+  &__count {
+    display: inline-block;
+    font-size: 14rem;
+    font-family: var(--font-family-en);
+    font-weight: var(--font-weight-light);
+    line-height: 0.7143;
+    letter-spacing: 0.02em;
+    margin-bottom: 20rem;
+  }
+
+  &__image {
+    overflow: hidden;
+    border-radius: 10rem;
+    margin-bottom: 26rem;
+    position: relative;
+
+    img {
+      transition: scale 0.3s;
+    }
+
+    // 黒半透明のマスク
+    &::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: 0;
+      background-color: color-mix(
+        in srgb,
+        var(--color-primary) 10%,
+        transparent
+      );
+    }
+  }
+
+  &__company-name {
+    font-size: 14rem;
+    line-height: 1.4286;
+    letter-spacing: 0.1em;
+    margin-bottom: 5rem;
+    font-weight: var(--font-weight-regular);
+    opacity: 0.5;
+  }
+
+  &__title {
+    font-size: 18rem;
+    line-height: 1.7778;
+    letter-spacing: 0.06em;
+    font-weight: var(--font-weight-regular);
+  }
+
+  @include g.media() {
+    width: 420rem;
+    padding: 60rem;
+
+    &__company-name {
+      margin-bottom: 7rem;
+    }
+
+    // リンクhover時、画像を拡大
+    @media (any-hover: hover) {
+      &:hover {
+        .c-voice-item__image {
+          img {
+            scale: 1.1;
+          }
+        }
+      }
+    }
+  }
+}
