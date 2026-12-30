@@ -289,6 +289,54 @@ body {
 }
 
 /* --------------------------------------
+  button
+-------------------------------------- */
+.c-button {
+  font-size: 16rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 15rem;
+}
+.c-button__border-wrapper, .c-button__text-wrapper {
+  display: flex;
+  overflow: hidden;
+}
+.c-button__border-wrapper {
+  flex-direction: row-reverse;
+}
+.c-button__text-wrapper {
+  flex-direction: column;
+  height: 1lh;
+}
+.c-button__border, .c-button__text {
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.c-button__border {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-primary);
+}
+.c-button__border:nth-child(2) {
+  transition-delay: 0.1s;
+}
+@media (width >= 767px) {
+  .c-button {
+    display: inline-grid;
+    grid-template-columns: 163rem auto;
+  }
+}
+@media (width >= 767px) and (any-hover: hover) {
+  .c-button:hover .c-button__border {
+    transform: translateX(100%);
+  }
+  .c-button:hover .c-button__text {
+    transform: translateY(-100%);
+  }
+}
+
+/* --------------------------------------
   header
 -------------------------------------- */
 /* --------------------------------------
