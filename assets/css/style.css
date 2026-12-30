@@ -77,13 +77,35 @@
   font-style: normal;
 }
 
+:root {
+  --color-primary: #303030;
+  --color-secondary: #3f4f8a;
+  --color-accent: #59b9c7;
+  --color-text: #1d1d1d;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-red: #f03341;
+  --color-light: #b7c8d0;
+  --color-bg-primary: #fcfafa;
+  --color-bg-accent: #efefef;
+  --font-weight-extra-light: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-family-ja: "Zen Kaku Gothic Antique", sans-serif;
+  --font-family-en: "Outfit", sans-serif;
+  --z-index-default: 1;
+  --z-index-header: 30;
+  --z-index-negative: -1;
+}
+
 /* --------------------------------------
   base
 -------------------------------------- */
 :root {
   --base-vw: 375;
 }
-@media (width >= 900px) {
+@media (width >= 767px) {
   :root {
     --base-vw: 1440;
   }
@@ -95,10 +117,10 @@ html {
 }
 
 body {
-  font-family: "Zen Kaku Gothic Antique", sans-serif;
+  font-family: var(--font-family-ja);
   font-style: normal;
   font-size: 16rem;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0.01em;
 }
 
@@ -129,7 +151,7 @@ body {
   transition: background-size 0.36s ease-out;
 }
 
-@media (width >= 900px) {
+@media (width >= 767px) {
   .u-underline:hover {
     background-position: 0% 100%;
     background-size: 100% 0.06em;
@@ -142,7 +164,7 @@ body {
   transition: opacity 0.3s;
 }
 
-@media (width >= 900px) {
+@media (width >= 767px) {
   .u-link:hover {
     opacity: 0.7;
   }
@@ -154,7 +176,7 @@ body {
 }
 
 /* pc 非表示 */
-@media (width >= 900px) {
+@media (width >= 767px) {
   .u-pc-hidden {
     display: none;
   }
@@ -164,7 +186,7 @@ body {
 .u-sp-hidden {
   display: none;
 }
-@media (width >= 900px) {
+@media (width >= 767px) {
   .u-sp-hidden {
     display: block;
   }
@@ -204,6 +226,68 @@ body {
 /* --------------------------------------
   title
 -------------------------------------- */
+.c-title {
+  display: inline-block;
+}
+.c-title__ja {
+  font-size: 16rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 2.625;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  gap: 15rem;
+}
+.c-title__ja::before {
+  content: "";
+  display: block;
+  width: 15rem;
+  aspect-ratio: 1/1;
+  background-color: var(--color-secondary);
+}
+.c-title__en {
+  font-size: 64rem;
+  font-family: var(--font-family-en);
+  font-weight: var(--font-weight-extra-light);
+  text-transform: capitalize;
+  line-height: 0.921875;
+  letter-spacing: -0.05em;
+  position: relative;
+}
+.c-title__en::before, .c-title__en::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background-color: var(--color-primary);
+  opacity: 0.25;
+  position: absolute;
+}
+.c-title__en::before {
+  width: 180rem;
+  top: 8rem;
+  left: -15rem;
+}
+.c-title__en::after {
+  width: 195rem;
+  bottom: 6rem;
+  right: -10rem;
+}
+@media (width >= 767px) {
+  .c-title__en {
+    font-size: 110rem;
+  }
+  .c-title__en::before {
+    width: 330rem;
+    top: 15rem;
+    left: -30rem;
+  }
+  .c-title__en::after {
+    width: 330rem;
+    bottom: 9rem;
+    right: -30rem;
+  }
+}
+
 /* --------------------------------------
   header
 -------------------------------------- */

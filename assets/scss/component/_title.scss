@@ -3,3 +3,74 @@
 /* --------------------------------------
   title
 -------------------------------------- */
+.c-title {
+  display: inline-block;
+
+  &__ja {
+    font-size: 16rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 2.625;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    gap: 15rem;
+
+    // 装飾の ■
+    &::before {
+      content: "";
+      display: block;
+      width: 15rem;
+      aspect-ratio: 1/1;
+      background-color: var(--color-secondary);
+    }
+  }
+
+  &__en {
+    font-size: 64rem;
+    font-family: var(--font-family-en);
+    font-weight: var(--font-weight-extra-light);
+    text-transform: capitalize;
+    line-height: 0.921875;
+    letter-spacing: -0.05em;
+    position: relative;
+
+    // 上下の装飾線
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background-color: var(--color-primary);
+      opacity: 0.25;
+      position: absolute;
+    }
+
+    &::before {
+      width: 180rem;
+      top: 8rem;
+      left: -15rem;
+    }
+
+    &::after {
+      width: 195rem;
+      bottom: 6rem;
+      right: -10rem;
+    }
+
+    @include g.media() {
+      font-size: 110rem;
+
+      &::before {
+        width: 330rem;
+        top: 15rem;
+        left: -30rem;
+      }
+
+      &::after {
+        width: 330rem;
+        bottom: 9rem;
+        right: -30rem;
+      }
+    }
+  }
+}
