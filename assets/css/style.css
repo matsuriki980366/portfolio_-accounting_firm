@@ -337,6 +337,39 @@ body {
 }
 
 /* --------------------------------------
+  arrow-button
+-------------------------------------- */
+.c-arrow-button {
+  width: 84rem;
+  height: 30rem;
+  display: grid;
+  place-items: center;
+  border-radius: 15rem;
+  color: var(--color-text);
+  border: 1px solid currentColor;
+  opacity: 0.4;
+  transition: opacity 0.4s;
+}
+.c-arrow-button > span {
+  width: 35.71428%;
+  height: 26.66666%;
+  display: block;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-image: url("../images/common/button_arrow.svg");
+  background-color: currentColor;
+}
+.c-arrow-button--reverse {
+  transform: scaleX(-1);
+}
+@media (width >= 767px) and (any-hover: hover) {
+  .c-arrow-button:hover {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------
   header
 -------------------------------------- */
 /* --------------------------------------
