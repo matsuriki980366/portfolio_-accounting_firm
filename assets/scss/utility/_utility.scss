@@ -1,5 +1,4 @@
-@use "../global/variables" as v;
-@use "../global/mixin" as g;
+@use "../global/" as g;
 
 /* --------------------------------------
   utility
@@ -53,7 +52,7 @@
 }
 
 .u-pc-hidden {
-  @include g.md() {
+  @include g.media() {
     display: none !important;
   }
 }
