@@ -3,3 +3,204 @@
 /* --------------------------------------
   header
 -------------------------------------- */
+.l-header {
+  color: var(--color-primary);
+
+  &__inner {
+    padding: 18rem 18rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include g.media() {
+      padding: 17rem 30rem 0 60rem;
+    }
+  }
+
+  &__logo {
+    width: 125rem;
+    height: 16.5rem;
+
+    a {
+      display: block;
+      height: 100%;
+      @include g.mask-img("../images/common/logo.svg");
+      background-color: currentColor;
+    }
+
+    @include g.media() {
+      width: 166rem;
+      height: 22rem;
+    }
+  }
+
+  // ナビゲーション PCのみ表示
+  @include g.media() {
+    &__content {
+      display: flex;
+      align-items: center;
+      gap: 36rem;
+    }
+
+    &__list {
+      display: flex;
+      align-items: center;
+      gap: 36rem;
+    }
+
+    &__link {
+      font-size: 14rem;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    align-items: center;
+    gap: 7rem;
+  }
+
+  &__button {
+    color: currentColor;
+    width: 39rem;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: 1px solid var(--color-primary);
+    display: grid;
+    place-items: center;
+
+    @include g.media() {
+      width: 57rem;
+      transition:
+        color 0.3s,
+        background-color 0.3s;
+    }
+  }
+
+  &__button-icon {
+    display: block;
+    width: 41%;
+    height: 28.75%;
+    @include g.mask-img("../images/common/mail-icon.svg");
+    background-color: currentColor;
+  }
+
+  &__button--hamburger {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    position: relative;
+    border: 1px solid var(--color-primary);
+  }
+
+  &__button-borders {
+    width: 42.875%;
+    height: 15%;
+    transition: all 0.3s;
+    position: relative;
+
+    span {
+      width: 100%;
+      display: block;
+      height: 1px;
+      background-color: currentColor;
+      transform-origin: right;
+      transition: all 0.3s;
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    span:nth-child(2) {
+      width: 69.971%;
+      top: auto;
+      bottom: 0;
+    }
+
+    @include g.media() {
+      width: 42.8621%;
+      height: 11.431%;
+    }
+  }
+
+  // ハンバーガーメニューを開いたときの見た目
+  &__button--hamburger.is-open {
+    .l-header__button-borders {
+      width: 42.1675%;
+      height: 23.75%;
+
+      span {
+        width: 110%;
+        background-color: currentColor;
+        transform: rotate(-27deg);
+      }
+
+      span:nth-child(2) {
+        width: 108%;
+        transform: rotate(28deg);
+      }
+    }
+  }
+
+  // ボタンをホバーした時の見た目
+  @include g.media() {
+    @media (any-hover: hover) {
+      &__button {
+        &:hover {
+          color: var(--color-white);
+          background-color: var(--color-primary);
+        }
+      }
+
+      &__button--hamburger {
+        &:hover {
+          color: var(--color-primary);
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  // 下層ページではベースカラーを白色にする
+  &--sub-page {
+    color: var(--color-white);
+
+    .l-header__button {
+      border: 1px solid var(--color-white);
+    }
+
+    .l-header__button--hamburger {
+      background-color: var(--color-white);
+    }
+
+    .l-header__button-borders {
+      span {
+        background-color: var(--color-primary);
+      }
+    }
+
+    // ボタンをホバーした時の見た目
+    @include g.media() {
+      @media (any-hover: hover) {
+        .l-header__button {
+          &:hover {
+            color: var(--color-primary);
+            background-color: var(--color-white);
+          }
+        }
+
+        .l-header__button--hamburger {
+          &:hover {
+            color: var(--color-primary);
+            background-color: transparent;
+
+            .l-header__button-borders {
+              span {
+                background-color: var(--color-white);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
