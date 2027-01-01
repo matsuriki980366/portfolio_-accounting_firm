@@ -1,0 +1,26 @@
+@use "../global/" as g;
+
+/* --------------------------------------
+  container
+-------------------------------------- */
+.l-container {
+  padding-inline: 15rem;
+
+  @include g.media() {
+    padding-inline: 60rem;
+  }
+}
+
+.l-container-m {
+  @include g.media() {
+    padding-inline: 120rem;
+  }
+}
+
+.l-container-s {
+  padding-inline: 30rem;
+
+  @include g.media() {
+    padding-inline: 320rem;
+  }
+}

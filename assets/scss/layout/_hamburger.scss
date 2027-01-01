@@ -1,0 +1,80 @@
+@use "../global/" as g;
+
+/* --------------------------------------
+  hamburger
+-------------------------------------- */
+.l-hamburger {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  width: 100vw;
+  height: 100vh;
+}
+
+.l-hamburger__nav {
+}
+
+.l-hamburger__list {
+}
+
+.l-hamburger__item {
+  font-size: 16rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.06em;
+  padding-block: 20px;
+  position: relative;
+
+  // 最初のリンク以外のスタイル
+  &:first-child {
+    padding-block: 0 20px;
+  }
+
+  // 2階層目のリストがあるリンクのスタイル
+  &:has(.l-hamburger__sub-list) {
+    & > a {
+      display: block;
+      margin-bottom: 8rem;
+    }
+  }
+
+  &::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.25;
+    position: absolute;
+    bottom: 0;
+  }
+}
+
+.l-hamburger__sub-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rem 20rem;
+}
+
+.l-hamburger__sub-item {
+  font-size: 14rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10rem;
+
+    // リンク横の装飾線
+    &::before {
+      content: "";
+      display: block;
+      width: 8rem;
+      height: 1px;
+      background-color: var(--color-white);
+    }
+  }
+}
+
+.l-hamburger__img {
+}

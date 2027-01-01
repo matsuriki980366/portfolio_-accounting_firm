@@ -904,6 +904,33 @@ body {
 }
 
 /* --------------------------------------
+  container
+-------------------------------------- */
+.l-container {
+  padding-inline: 15rem;
+}
+@media (width >= 767px) {
+  .l-container {
+    padding-inline: 60rem;
+  }
+}
+
+@media (width >= 767px) {
+  .l-container-m {
+    padding-inline: 120rem;
+  }
+}
+
+.l-container-s {
+  padding-inline: 30rem;
+}
+@media (width >= 767px) {
+  .l-container-s {
+    padding-inline: 320rem;
+  }
+}
+
+/* --------------------------------------
   top-mv
 -------------------------------------- */
 
