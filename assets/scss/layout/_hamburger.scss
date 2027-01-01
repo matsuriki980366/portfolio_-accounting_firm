@@ -1,80 +1,226 @@
 @use "../global/" as g;
 
 /* --------------------------------------
-  hamburger
+ hamburger
 -------------------------------------- */
 .l-hamburger {
+  // ハンバーガーメニュー専用の可変サイズ
+  --hamburger-base-vw: 375;
+  --hamburger-unit: calc(100vw / var(--hamburger-base-vw));
+
   color: var(--color-white);
   background-color: var(--color-primary);
+  overflow: hidden;
   width: 100vw;
   height: 100vh;
-}
+  @include g.background-img("../images/common/bg_texture.svg");
+  background-size: cover;
 
-.l-hamburger__nav {
-}
-
-.l-hamburger__list {
-}
-
-.l-hamburger__item {
-  font-size: 16rem;
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.06em;
-  padding-block: 20px;
-  position: relative;
-
-  // 最初のリンク以外のスタイル
-  &:first-child {
-    padding-block: 0 20px;
+  @media (769px <= width < 1024px) {
+    --hamburger-base-vw: 769;
   }
 
-  // 2階層目のリストがあるリンクのスタイル
-  &:has(.l-hamburger__sub-list) {
-    & > a {
-      display: block;
-      margin-bottom: 8rem;
-    }
+  @media (width >= 1024px) {
+    --hamburger-base-vw: 1440;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    position: relative;
   }
 
-  &::before {
-    content: "";
-    display: block;
+  &__nav {
     width: 100%;
-    height: 1px;
-    background-color: currentColor;
-    opacity: 0.25;
-    position: absolute;
-    bottom: 0;
-  }
-}
-
-.l-hamburger__sub-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rem 20rem;
-}
-
-.l-hamburger__sub-item {
-  font-size: 14rem;
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.06em;
-  opacity: 0.7;
-
-  a {
+    height: 100%;
     display: flex;
     align-items: center;
-    gap: 10rem;
+    padding-inline: calc(30 * var(--hamburger-unit));
 
-    // リンク横の装飾線
-    &::before {
-      content: "";
-      display: block;
-      width: 8rem;
-      height: 1px;
-      background-color: var(--color-white);
+    @media (769px <= width < 1024px) {
+      padding-inline: calc(45 * var(--hamburger-unit));
+    }
+
+    @media (width >= 1024px) {
+      padding-inline: calc(120 * var(--hamburger-unit));
     }
   }
-}
 
-.l-hamburger__img {
+  &__list {
+    width: 100%;
+  }
+
+  &__item {
+    font-size: min(calc(16 * var(--hamburger-unit)), 24px);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.06em;
+    padding-block: min(calc(20 * var(--hamburger-unit)), 28px);
+    position: relative;
+
+    // 最初のリンクのスタイル
+    &:first-child {
+      padding-block: 0 min(calc(20 * var(--hamburger-unit)), 28px);
+    }
+
+    // 2階層目のリストがあるリンクのスタイル
+    &:has(.l-hamburger__sub-list) {
+      & > a {
+        display: block;
+        margin-bottom: calc(8 * var(--hamburger-unit));
+      }
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.25;
+      position: absolute;
+      bottom: 0;
+      transition: width 0.3s;
+    }
+
+    &::after {
+      width: 0;
+      opacity: 1;
+    }
+
+    @media (769px <= width < 1024px) {
+      font-size: min(calc(24 * var(--hamburger-unit)), 32px);
+      padding-block: min(calc(32 * var(--hamburger-unit)), 40px);
+
+      // 最初のリンクのスタイル
+      &:first-child {
+        padding-block: 0 min(calc(32 * var(--hamburger-unit)), 40px);
+      }
+
+      // 2階層目のリストがあるリンクのスタイル
+      &:has(.l-hamburger__sub-list) {
+        & > a {
+          margin-bottom: min(calc(16 * var(--hamburger-unit)), 20px);
+        }
+      }
+    }
+
+    @media (width >= 1024px) {
+      font-size: calc(17 * var(--hamburger-unit));
+      padding-block: calc(24 * var(--hamburger-unit));
+
+      // 最初のリンクのスタイル
+      &:first-child {
+        padding-block: 0 calc(24 * var(--hamburger-unit));
+      }
+
+      // 2階層目のリストがあるリンクのスタイル
+      &:has(.l-hamburger__sub-list) {
+        display: grid;
+        grid-template-columns: calc(117 * var(--hamburger-unit)) 1fr;
+        gap: calc(60 * var(--hamburger-unit));
+
+        & > a {
+          margin-bottom: 0;
+        }
+      }
+
+      @media (any-hover: hover) {
+        // ホバー時に、下の線を伸ばす
+        &:has(> a:hover) {
+          &::after {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  &__sub-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(12 * var(--hamburger-unit)) calc(20 * var(--hamburger-unit));
+
+    @media (769px <= width < 1024px) {
+      flex-direction: column;
+    }
+
+    @media (width >= 1024px) {
+      gap: calc(20 * var(--hamburger-unit)) calc(27 * var(--hamburger-unit));
+    }
+  }
+
+  &__sub-item {
+    font-size: min(calc(14 * var(--hamburger-unit)), 22px);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.06em;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: min(calc(10 * var(--hamburger-unit)), 14px);
+      opacity: 0.7;
+      transition: opacity 0.3s;
+
+      // リンク横の装飾線
+      &::before {
+        content: "";
+        display: block;
+        width: min(calc(8 * var(--hamburger-unit)), 14px);
+        height: 1px;
+        background-color: var(--color-white);
+      }
+    }
+
+    @media (769px <= width < 1024px) {
+      font-size: calc(18 * var(--hamburger-unit));
+    }
+
+    @media (width >= 1024px) {
+      font-size: calc(15 * var(--hamburger-unit));
+
+      @media (any-hover: hover) {
+        a:hover {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  &__img {
+    @media (width >= 1024px) {
+      height: 100%;
+      overflow: hidden;
+
+      img {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  @media (width >= 1024px) {
+    &__marquee {
+      position: absolute;
+      bottom: calc(-6.7 * var(--hamburger-unit));
+      opacity: 0.4;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+
+      .c-marquee__text-wrapper {
+        font-size: calc(170 * var(--hamburger-unit));
+      }
+
+      .c-marquee__text {
+        padding-inline-end: calc(40 * var(--hamburger-unit));
+      }
+    }
+  }
+
+  @media (width >= 1024px) and (height <= 900px) {
+    &__marquee {
+      display: none;
+    }
+  }
 }
